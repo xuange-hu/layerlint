@@ -85,7 +85,11 @@ def parse_dockerfile(path: str, text: str | None = None) -> Dockerfile:
             continue
         if not buf:
             start = idx
-        if stripped.endswith("\\"):
+        # A single trailing backslash continues the instruction. A *doubled*
+        # backslash is an escaped backslash: Docker ends the line there, so
+        # `USER root\\` was being glued onto the next instruction and the
+        # USER was lost (which then reported a bogus "runs as root").
+        if _ends_with_continuation(stripped):
             buf += stripped[:-1].rstrip() + " "
             continue
         buf += stripped
@@ -101,7 +105,10 @@ def parse_dockerfile(path: str, text: str | None = None) -> Dockerfile:
         if directive not in DIRECTIVES:
             continue  # unknown directive: ignore rather than invent a finding
         flags: dict[str, str] = {}
-        if directive in ("COPY", "ADD"):
+        if directive in ("COPY", "ADD", "FROM"):
+            # FROM takes --platform=, and ignoring it made every
+            # multi-arch Dockerfile look like `FROM --platform=linux/amd64`
+            # was the image name, which then failed the tag/digest checks.
             while args.startswith("--"):
                 token, _, args = args.partition(" ")
                 key, eq, value = token[2:].partition("=")
@@ -113,6 +120,18 @@ def parse_dockerfile(path: str, text: str | None = None) -> Dockerfile:
         )
 
     return Dockerfile(path=path, instructions=instructions, source=source)
+
+
+def _ends_with_continuation(line: str) -> bool:
+    """True for a single unescaped trailing backslash."""
+    if not line.endswith("\\"):
+        return False
+    run = 0
+    for ch in reversed(line):
+        if ch != "\\":
+            break
+        run += 1
+    return run % 2 == 1
 
 
 # --------------------------------------------------------------------------- #
