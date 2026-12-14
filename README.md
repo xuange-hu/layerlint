@@ -53,8 +53,12 @@ layerlint demo && layerlint scan ./demo
 
 ## 三步跑通
 
+> **Not on PyPI yet.** The commands below install the `v1` tag straight from
+> git; the name on PyPI is reserved but nothing is published there. `pip
+> install layerlint` would 404 today.
+
 ```bash
-pip install layerlint
+pip install "layerlint @ git+https://github.com/xuange-hu/layerlint@v1"
 
 layerlint demo              # 写一个"故意写坏"的 Dockerfile 并审计它
 layerlint scan .            # 审计自己的项目（自动找 ./Dockerfile）
@@ -146,7 +150,7 @@ Claude Code / Cursor / Cline 里直接问「这个 Dockerfile 有什么问题」
 ```yaml
 - name: Dockerfile audit
   run: |
-    pip install layerlint
+    pip install "layerlint @ git+https://github.com/xuange-hu/layerlint@v1"
     layerlint scan . --fail-on high --sarif layerlint.sarif
 - uses: github/codeql-action/upload-sarif@v3
   with:
