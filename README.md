@@ -5,7 +5,6 @@
 > single report, and marks the lines where independent engines agree. This repo stays the source
 > of truth for its own rules.
 
-
 [中文说明 / Chinese README](README_CN.md)
 
 [![CI](https://github.com/xuange-hu/layerlint/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/layerlint/actions/workflows/ci.yml)
