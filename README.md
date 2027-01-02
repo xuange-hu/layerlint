@@ -14,6 +14,8 @@
 [![dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](pyproject.toml)
 [![mcp](https://img.shields.io/badge/MCP-4%20tools-blueviolet)](https://modelcontextprotocol.io)
 
+**30-second pitch (copy-paste)**
+A zero-dependency Docker layer-aware auditor that runs anywhere Python runs. 32 deterministic rules, per-layer evidence, evidence-first, MCP server.
 **Dockerfile 审计器 v0.1.0 — 唯一看得懂「层」的那个。**
 
 32 条确定性规则 · 零依赖 · 每条结论带 `Dockerfile:行号` · SARIF 直连 GitHub Code Scanning · MCP server
